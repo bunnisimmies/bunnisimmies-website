@@ -1,0 +1,82 @@
+name: Bunnisimmies Patreon Sync
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "17 * * * *"
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout website
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare website files
+        run: |
+          mkdir -p _site
+
+          cp index.html _site/
+          cp style.css _site/
+          cp script.js _site/
+          cp akanova.html _site/
+          cp akanova.css _site/
+          cp akanova.js _site/
+          cp patreon-sync.js _site/
+
+          cp -R assets _site/
+
+          for file in CNAME favicon.ico robots.txt sitemap.xml 404.html; do
+            if [ -f "$file" ]; then
+              cp "$file" _site/
+            fi
+          done
+
+      - name: Synchronize Patreon
+        env:
+          PATREON_ACCESS_TOKEN: ${{ secrets.PATREON_ACCESS_TOKEN }}
+        run: |
+          python3 scripts/sync_patreon.py \
+            _site/data/patreon-posts.json
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy Bunnisimmies
+        id: deployment
+        uses: actions/deploy-pages@v4
