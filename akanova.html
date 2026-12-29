@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AKANOVA. — Bunnisimmies</title>
+
+    <meta name="description"
+          content="AKANOVA. A fictional luxury lifestyle house by Bunnisimmies. Explore original collections for The Sims 4.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="akanova.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap"
+          rel="stylesheet">
+
+    <script src="script.js" defer></script>
+    <script src="akanova.js" defer></script>
+
+</head>
+
+<body class="akanova-page">
+
+    <!-- ==================== NAVIGATION ==================== -->
+
+    <header class="header" id="top">
+
+        <button class="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navigation">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="brand-navigation" aria-label="Brands">
+
+            <a href="index.html">BUNNISIMMIES</a>
+
+            <span class="separator">|</span>
+
+            <a href="akanova.html"
+               class="active"
+               aria-current="page">
+
+                AKANOVA
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <nav class="menu-panel"
+         id="navigation"
+         aria-label="Main navigation"
+         hidden>
+
+        <a href="akanova.html">The House</a>
+        <a href="#collections">The Collections</a>
+        <a href="#genesis">The Genesis</a>
+        <a href="index.html">Bunnisimmies ↗</a>
+
+    </nav>
+
+    <main>
+
+        <!-- ==================== LANDING PAGE ==================== -->
+
+        <div id="akanova-home">
+
+            <!-- THE HOUSE -->
+
+            <section class="house-introduction">
+
+                <div class="hero-meta">
+                    <span>THE SIMS 4 · ORIGINAL CREATIONS</span>
+                    <span>EST. 2026</span>
+                </div>
+
+                <h1 class="house-title">
+                    AKANOVA.
+                </h1>
+
+                <p class="house-script">
+                    An exploration of luxury.
+                </p>
+
+                <p class="house-description">
+
+                    A fictional luxury lifestyle house founded by
+                    Nash Akana, where contemporary design meets
+                    understated elegance.
+
+                </p>
+
+                <a href="#collections" class="house-discover">
+                    Explore the collections ↓
+                </a>
+
+            </section>
+
+            <!-- FEATURED RELEASE -->
+
+            <section class="section featured-release">
+
+                <div class="section-label">
+                    FEATURED RELEASE
+                </div>
+
+                <div class="featured-grid">
+
+                    <div class="featured-content">
+
+                        <p class="collaboration-label">
+                            SIMSPACE × SATURN
+                        </p>
+
+                        <h2>
+                            The <em>Genesis.</em>
+                        </h2>
+
+                        <p class="featured-edition">
+                            FOUNDERS EDITION — G01
+                        </p>
+
+                        <p class="featured-description">
+                            Designed by Nash Kwon-Akana.
+                            Engineered by Ciel Kwon-Akana.
+                            Created for Ollie.
+                        </p>
+
+                        <p class="featured-quote">
+                            Where imagination takes form.
+                        </p>
+
+                        <a href="#genesis"
+                           class="editorial-link">
+
+                            Discover The Genesis
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                    <a class="featured-image"
+                       href="#genesis">
+
+                        <img src="assets/products/THE GENESIS.png"
+                             alt="The Genesis Founders Edition 3D printer">
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- COLLECTION ARCHIVE -->
+
+            <section class="section" id="collections">
+
+                <h2>
+                    The <em>collections.</em>
+                </h2>
+
+                <div class="collection-grid">
+
+                    <!-- COLLECTION 001 -->
+
+                    <a class="collection"
+                       href="#debut">
+
+                        <div class="collection-image">
+
+                            <img src="assets/collections/debut.png"
+                                 alt="The Debut Collection 001"
+                                 loading="lazy">
+
+                        </div>
+
+                        <div class="archive-caption">
+
+                            <div>
+                                <h3>THE DEBUT</h3>
+                                <p>Collection 001.</p>
+                            </div>
+
+                            <span>↗</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- COLLECTION 002 -->
+
+                    <a class="collection"
+                       href="#royal-gambit">
+
+                        <div class="collection-image">
+
+                            <img src="assets/collections/royal-gambit.png"
+                                 alt="The Royal Gambit Collection 002"
+                                 loading="lazy">
+
+                        </div>
+
+                        <div class="archive-caption">
+
+                            <div>
+                                <h3>THE ROYAL GAMBIT</h3>
+                                <p>Collection 002.</p>
+                            </div>
+
+                            <span>↗</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- FOUNDERS EDITION -->
+
+                    <a class="collection"
+                       href="#genesis">
+
+                        <div class="collection-image">
+
+                            <img src="assets/collections/genesis.png"
+                                 alt="The Genesis Founders Edition"
+                                 loading="lazy">
+
+                        </div>
+
+                        <div class="archive-caption">
+
+                            <div>
+                                <h3>THE GENESIS</h3>
+                                <p>Founders Edition — G01.</p>
+                            </div>
+
+                            <span>↗</span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- ==================== COLLECTION DETAILS ==================== -->
+
+        <section id="collection-detail"
+                 class="collection-detail"
+                 aria-labelledby="detail-edition"
+                 hidden>
+
+            <a href="#collections" class="collection-back">
+
+                ← Back to collections
+
+            </a>
+
+            <div class="detail-header">
+
+                <p id="detail-title"
+                   class="script-heading"></p>
+
+                <h1 id="detail-edition"></h1>
+
+                <p id="detail-tagline"
+                   class="detail-tagline"></p>
+
+                <p id="detail-description"
+                   class="detail-description"></p>
+
+            </div>
+
+            <div id="product-grid"
+                 class="product-grid">
+            </div>
+
+            <div id="collection-note"
+                 class="collection-note"
+                 hidden>
+
+                <h2>A personal note.</h2>
+
+                <p id="collection-note-text"></p>
+
+            </div>
+
+            <div class="collection-download">
+
+                <div>
+
+                    <h3>Explore on Patreon.</h3>
+
+                    <p>
+                        View the original release and
+                        collection details.
+                    </p>
+
+                </div>
+
+                <a id="collection-patreon"
+                   href="https://www.patreon.com/bunnisimmies"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    View on Patreon ↗
+
+                </a>
+
+            </div>
+
+            <a href="#collections" class="editorial-link">
+
+                Return to the archive
+
+                <span>↗</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <span aria-hidden="true">↗</span>
+
+            <a href="#top">Back to top ↑</a>
+
+        </div>
+
+        <div class="footer-brand akanova-footer">
+
+            AKANOVA.
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="year">2026</span>
+                Bunnisimmies.
+            </span>
+
+            <span>
+                A fictional luxury lifestyle house.
+            </span>
+
+        </div>
+
+    </footer>
+    
+    <script src="patreon-sync.js"></script>
+
+</body>
+
+</html>

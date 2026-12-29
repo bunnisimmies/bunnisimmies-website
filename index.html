@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BUNNISIMMIES.</title>
+
+    <meta name="description"
+          content="The creative world of Bunnisimmies. Sims 4 storytelling, original characters and AKANOVA collections.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap"
+          rel="stylesheet">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+
+    <header class="header" id="top">
+
+        <button class="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navigation">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="brand-navigation" aria-label="Brands">
+
+            <a href="index.html" class="active" aria-current="page">
+                BUNNISIMMIES
+            </a>
+
+            <span class="separator">|</span>
+
+            <a href="akanova.html">AKANOVA</a>
+
+        </nav>
+
+    </header>
+
+    <nav class="menu-panel"
+         id="navigation"
+         aria-label="Main navigation"
+         hidden>
+
+        <a href="#about">About</a>
+        <a href="#characters">The Characters</a>
+        <a href="#collections">Collections</a>
+        <a href="#memberships">Memberships</a>
+        <a href="akanova.html">AKANOVA ↗</a>
+
+    </nav>
+
+    <main>
+
+        <!-- ==================== HERO ==================== -->
+
+        <section class="hero">
+
+            <div class="hero-meta">
+                <span>THE SIMS 4 · DIGITAL CREATOR</span>
+                <span>EST. 2025</span>
+            </div>
+
+            <div class="brand-banner">
+
+                <picture>
+
+                    <source
+                        media="(prefers-reduced-motion: reduce)"
+                        srcset="assets/branding/BANNER IMAGE V4.png">
+
+                    <img
+                        src="assets/branding/BUNNISIMMIES_DISCORD_HD.gif"
+                        alt="Bunnisimmies — Established 2025">
+
+                </picture>
+
+            </div>
+
+            <div class="hero-layout">
+
+                <div class="hero-introduction">
+
+                    <p class="script-heading">
+                        Welcome to my world.
+                    </p>
+
+                    <h1>
+                        Where imagination
+                        <em>takes form.</em>
+                    </h1>
+
+                    <p class="hero-tagline">
+                        Storytelling. Imagination. Creation.
+                    </p>
+
+                    <a href="#about" class="hero-discover">
+                        Discover my world ↘
+                    </a>
+
+                </div>
+
+                <div class="hero-editorial">
+
+                    <img
+                        src="assets/characters/V10.png"
+                        alt="Nash and Ciel Kwon-Akana">
+
+                </div>
+
+            </div>
+
+            <div class="image-caption">
+                <span>THE KWON-AKANA UNIVERSE</span>
+                <span>Photography by Bunnisimmies</span>
+            </div>
+
+        </section>
+
+        <!-- ==================== ABOUT ==================== -->
+
+        <section class="section" id="about">
+
+            <div class="section-label">THE CREATOR</div>
+
+            <div class="about-grid">
+
+                <h2>
+                    Behind<br>
+                    <em>the screen.</em>
+                </h2>
+
+                <div class="about-description">
+
+                    <p>
+                        Hi, I'm Ezra, the creator behind Bunnisimmies.
+                    </p>
+
+                    <p>
+                        I create stories, characters and cinematic
+                        experiences through The Sims 4, bringing imagined
+                        worlds to life through digital storytelling,
+                        design and creativity.
+                    </p>
+
+                    <p>
+                        From the stories of the Kwon-Akana family to my
+                        original creations under AKANOVA, this is a space
+                        where imagination takes form.
+                    </p>
+
+                    <div class="social-links">
+
+                        <a href="https://www.tiktok.com/@bunnisimmies"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            TikTok ↗
+                        </a>
+
+                        <a href="https://www.patreon.com/bunnisimmies"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Patreon ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== CHARACTERS ==================== -->
+
+        <section class="section" id="characters">
+
+            <h2>The <em>Kwon-Akanas.</em></h2>
+
+            <div class="lookbook">
+
+                <div class="lookbook-photo">
+
+                    <img
+                        id="lookbook-image"
+                        src="assets/characters/V1.png"
+                        alt="Nash and Ciel — Editorial photograph"
+                        loading="lazy">
+
+                </div>
+
+                <div class="lookbook-content">
+
+                    <p class="script-heading">Nash & Ciel.</p>
+
+                    <h3>THE KWON-AKANA UNIVERSE</h3>
+
+                    <p>
+                        Two lives, intertwined. The heart of the stories
+                        that define Bunnisimmies.
+                    </p>
+
+                    <div class="lookbook-controls">
+
+                        <button id="previous-photo"
+                                aria-label="Previous photograph">
+                            ←
+                        </button>
+
+                        <span id="photo-counter" aria-live="polite">
+                            01 / 10
+                        </span>
+
+                        <button id="next-photo"
+                                aria-label="Next photograph">
+                            →
+                        </button>
+
+                    </div>
+
+                    <div id="lookbook-thumbnails"
+                         class="lookbook-thumbnails">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== AKANOVA ==================== -->
+
+        <section class="section" id="collections">
+
+            <div class="section-label">THE DESIGN HOUSE</div>
+
+            <p class="script-heading">
+                An exploration of luxury.
+            </p>
+
+            <h2 class="akanova-title">AKANOVA.</h2>
+
+            <p class="section-description">
+                A fictional luxury lifestyle house where contemporary
+                design meets understated elegance.
+            </p>
+
+            <div class="collection-grid">
+
+                <a class="collection" href="akanova.html#debut">
+
+                    <div class="collection-image">
+
+                        <img src="assets/collections/debut.png"
+                             alt="The Debut — Collection 001"
+                             loading="lazy">
+
+                    </div>
+
+                    <h3>THE DEBUT</h3>
+                    <p>Collection 001.</p>
+
+                </a>
+
+                <a class="collection" href="akanova.html#royal-gambit">
+
+                    <div class="collection-image">
+
+                        <img src="assets/collections/royal-gambit.png"
+                             alt="The Royal Gambit — Collection 002"
+                             loading="lazy">
+
+                    </div>
+
+                    <h3>THE ROYAL GAMBIT</h3>
+                    <p>Collection 002.</p>
+
+                </a>
+
+                <a class="collection" href="akanova.html#genesis">
+
+                    <div class="collection-image">
+
+                        <img src="assets/collections/genesis.png"
+                             alt="The Genesis — Founders Edition"
+                             loading="lazy">
+
+                    </div>
+
+                    <h3>THE GENESIS</h3>
+                    <p>Founders Edition — G01.</p>
+
+                </a>
+
+            </div>
+
+            <a class="editorial-link" href="akanova.html">
+                Explore the house
+                <span>↗</span>
+            </a>
+
+        </section>
+
+        <!-- ==================== MEMBERSHIPS ==================== -->
+
+        <!-- ==================== MEMBERSHIPS ==================== -->
+
+        <section class="section" id="memberships">
+
+            <div class="section-label">THE COMMUNITY</div>
+
+            <h2>Beyond <em>the stories.</em></h2>
+
+            <p class="section-description">
+                Explore my creations, support my work and become
+                part of the Bunnisimmies community.
+            </p>
+
+            <div class="membership-grid">
+
+                <!-- NOIR -->
+
+                <article class="membership-card">
+
+                    <div class="membership-banner">
+
+                        <img src="assets/memberships/NOIR.gif"
+                            alt="Animated NOIR membership lettering"
+                            loading="lazy">
+
+                        <span class="membership-static"
+                            aria-hidden="true">
+                            NOIR
+                        </span>
+
+                    </div>
+
+                    <div class="membership-content">
+
+                        <p class="membership-tier">
+                            TIER 01 — SUPPORTING
+                        </p>
+
+                        <p class="membership-price">
+                            <strong>SGD 5</strong>
+                            <span>/ month (plus GST)</span>
+                        </p>
+
+                        <div class="membership-benefits">
+
+                            <p>
+                                For those who simply wish to support
+                                my little creations ♡
+                            </p>
+
+                            <p>
+                                There are no exclusive downloads or
+                                early access benefits attached to this tier —
+                                just my endless gratitude for believing
+                                in what I do.
+                            </p>
+
+                            <ul>
+                                <li>General support</li>
+                            </ul>
+
+                            <a class="membership-button"
+                            href="https://www.patreon.com/13875673/join"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                                Join NOIR
+
+                                <span aria-hidden="true">↗</span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CHROME -->
+
+                <article class="membership-card">
+
+                    <div class="membership-banner">
+
+                        <img src="assets/memberships/CHROME.gif"
+                            alt="Animated CHROME membership lettering"
+                            loading="lazy">
+
+                        <span class="membership-static"
+                            aria-hidden="true">
+                            CHROME
+                        </span>
+
+                    </div>
+
+                    <div class="membership-content">
+
+                        <p class="membership-tier">
+                            TIER 02 — EARLY ACCESS
+                        </p>
+
+                        <p class="membership-price">
+                            <strong>SGD 8</strong>
+                            <span>/ month (plus GST)</span>
+                        </p>
+
+                        <div class="membership-benefits">
+
+                            <p>
+                                Enjoy early access to my original
+                                custom content ♡
+                            </p>
+
+                            <ul>
+                                <li>Early access</li>
+                                <li>General support</li>
+                            </ul>
+
+                            <a class="membership-button"
+                            href="https://www.patreon.com/13875673/join"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                                Join CHROME
+
+                                <span aria-hidden="true">↗</span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <span aria-hidden="true">↗</span>
+
+            <a href="#top">Back to top ↑</a>
+
+        </div>
+
+        <div class="footer-brand">
+            BUNNISIMMIES.
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="year">2026</span> Bunnisimmies.
+            </span>
+
+            <span>www.bunnisimmies.org</span>
+
+        </div>
+
+    </footer>
+
+    <script src="patreon-sync.js"></script>
+
+</body>
+
+</html>

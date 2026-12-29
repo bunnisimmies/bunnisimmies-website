@@ -1,0 +1,985 @@
+/* ==================================================
+   BUNNISIMMIES — NOIR
+   ================================================== */
+
+:root {
+    --background: #000000;
+    --foreground: #efefef;
+    --muted: #a0a0a0;
+    --border: #555555;
+
+    --serif: "Bodoni Moda", Georgia, serif;
+    --sans: "DM Sans", Arial, sans-serif;
+    --script: "Pinyon Script", cursive;
+
+    color-scheme: dark;
+}
+
+
+/* ==================================================
+   GLOBAL
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--background);
+}
+
+body {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 6%;
+
+    background: var(--background);
+    color: var(--foreground);
+
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 1px solid var(--foreground);
+    outline-offset: 5px;
+}
+
+
+/* ==================================================
+   TYPOGRAPHY
+   ================================================== */
+
+.script-heading {
+    font-family: var(--script);
+    font-size: clamp(40px, 6vw, 90px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6.5vw, 100px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+    margin-bottom: 35px;
+}
+
+h3 {
+    font-size: clamp(15px, 1.5vw, 21px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 18px;
+    margin-bottom: 5px;
+}
+
+.section-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.section-description {
+    max-width: 650px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+
+/* ==================================================
+   NAVIGATION
+   ================================================== */
+
+.header {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-navigation {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.brand-navigation a {
+    opacity: 0.5;
+    transition: opacity 0.25s ease;
+}
+
+.brand-navigation a.active,
+.brand-navigation a:hover {
+    opacity: 1;
+}
+
+.separator {
+    color: var(--muted);
+}
+
+.menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    background: transparent;
+    border: 0;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--foreground);
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+}
+
+.menu-panel {
+    padding: 35px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-panel a {
+    display: block;
+    padding: 5px 0;
+    font-family: var(--serif);
+    font-size: 32px;
+}
+
+.menu-panel a:hover {
+    font-style: italic;
+}
+
+
+/* ==================================================
+   HERO
+   ================================================== */
+
+.hero {
+    padding: 30px 0 60px;
+}
+
+.hero-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.brand-banner {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 45px;
+}
+
+.brand-banner picture {
+    display: block;
+}
+
+.brand-banner img {
+    width: 100%;
+    height: auto;
+    transform: scale(1.25);
+    transform-origin: center;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.hero-introduction .script-heading {
+    font-size: clamp(32px, 4.5vw, 72px);
+}
+
+.hero-introduction h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5.5vw, 95px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    margin: 18px 0 25px;
+}
+
+.hero-introduction h1 em {
+    display: block;
+}
+
+.hero-tagline {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.hero-discover {
+    display: inline-block;
+    margin-top: 35px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--foreground);
+    font-size: 13px;
+    transition: opacity 0.3s ease;
+}
+
+.hero-discover:hover {
+    opacity: 0.5;
+}
+
+.hero-editorial img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.image-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+}
+
+
+/* ==================================================
+   GENERAL SECTIONS
+   ================================================== */
+
+.section {
+    padding: 55px 0 70px;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 30px;
+}
+
+
+/* ==================================================
+   ABOUT
+   ================================================== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 70px;
+}
+
+.about-description p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+    font-weight: 600;
+}
+
+.social-links a {
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+    transition: opacity 0.25s ease;
+}
+
+.social-links a:hover {
+    opacity: 0.5;
+}
+
+
+/* ==================================================
+   CHARACTER LOOKBOOK
+   ================================================== */
+
+.lookbook {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.lookbook-photo {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--background);
+}
+
+.lookbook-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.lookbook-content .script-heading {
+    font-size: clamp(40px, 5vw, 85px);
+}
+
+.lookbook-content h3 {
+    margin: 20px 0;
+}
+
+.lookbook-content > p:not(.script-heading) {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.lookbook-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.lookbook-controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 28px;
+    background: transparent;
+    border: 0;
+    transition: opacity 0.2s ease;
+}
+
+.lookbook-controls button:hover {
+    opacity: 0.5;
+}
+
+#photo-counter {
+    font-family: var(--serif);
+    font-size: 18px;
+}
+
+.lookbook-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.lookbook-thumbnails button {
+    aspect-ratio: 1;
+    padding: 3px;
+    background: transparent;
+    border: 1px solid transparent;
+    opacity: 0.5;
+    transition: opacity 0.25s ease;
+}
+
+.lookbook-thumbnails button:hover,
+.lookbook-thumbnails button.selected {
+    opacity: 1;
+}
+
+.lookbook-thumbnails button.selected {
+    border-color: var(--foreground);
+}
+
+.lookbook-thumbnails img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lookbook-fade {
+    animation: lookbookFade 0.5s ease;
+}
+
+@keyframes lookbookFade {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ==================================================
+   AKANOVA COLLECTIONS
+   ================================================== */
+
+.akanova-title {
+    font-size: clamp(60px, 13vw, 180px);
+    letter-spacing: -0.045em;
+    margin-bottom: 25px;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 40px 0;
+}
+
+.collection {
+    min-width: 0;
+}
+
+.collection-image {
+    aspect-ratio: 1414 / 2000;
+    overflow: hidden;
+}
+
+.collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+
+.collection:hover .collection-image img {
+    transform: scale(1.025);
+}
+
+.collection p {
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+
+/* ==================================================
+   EDITORIAL LINKS
+   ================================================== */
+
+.editorial-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    transition: padding 0.3s ease;
+}
+
+.editorial-link + .editorial-link {
+    border-top: 0;
+}
+
+.editorial-link:hover {
+    padding-left: 12px;
+}
+
+.editorial-link span {
+    font-size: 24px;
+}
+
+
+/* ==================================================
+   MEMBERSHIPS — NOIR & CHROME
+   ================================================== */
+
+.membership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.membership-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease;
+}
+
+.membership-card:hover,
+.membership-card:focus-within {
+    border-color: var(--foreground);
+}
+
+
+/* ANIMATED GIF BANNERS */
+
+.membership-banner {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000000;
+}
+
+.membership-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.membership-static {
+    display: none;
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 70px);
+    font-style: italic;
+    letter-spacing: -0.03em;
+}
+
+
+/* MEMBERSHIP INFORMATION */
+
+.membership-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-top: 22px;
+}
+
+.membership-tier {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.membership-content h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 54px);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 10px 0;
+}
+
+.membership-price {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+
+/* MEMBERSHIP BENEFITS */
+
+.membership-benefits {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* PATREON BUTTONS */
+
+.membership-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+    padding: 14px 0 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--foreground);
+    border-top: 1px solid var(--border);
+    transition: opacity 0.25s ease;
+}
+
+.membership-button:hover {
+    opacity: 0.65;
+}
+
+.membership-button span {
+    font-size: 21px;
+}
+
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+.footer {
+    padding: 25px 0 35px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-top,
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+}
+
+.footer-top > span {
+    font-size: 30px;
+}
+
+.footer-brand {
+    font-family: var(--serif);
+    font-size: clamp(28px, 9vw, 130px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.045em;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+
+/* ==================================================
+   SCROLLBAR
+   ================================================== */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+}
+
+
+/* ==================================================
+   TABLETS
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .lookbook {
+        gap: 30px;
+    }
+
+    .collection-grid {
+        gap: 20px;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 0 5%;
+    }
+
+    .header {
+        min-height: 75px;
+    }
+
+    .brand-navigation {
+        font-size: 11px;
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 20px 0 35px;
+    }
+
+    .hero-meta {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .brand-banner {
+        margin-bottom: 25px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-introduction h1 {
+        font-size: clamp(40px, 10vw, 65px);
+    }
+
+    .hero-discover {
+        margin-top: 20px;
+    }
+
+    .image-caption {
+        font-size: 9px;
+    }
+
+    .section {
+        padding: 35px 0 45px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .lookbook {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 15px;
+    }
+
+    .collection p {
+        font-size: 12px;
+    }
+
+    .editorial-link {
+        font-size: 15px;
+    }
+
+    .membership-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .membership-card {
+        padding: 15px;
+    }
+
+    .footer-bottom {
+        font-size: 10px;
+    }
+
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .membership-banner img {
+        display: none;
+    }
+
+    .membership-static {
+        display: block;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* MATCH NOIR AND CHROME LETTERING SIZE */
+
+.membership-card:first-child .membership-banner img {
+    transform: scale(0.65);
+    transform-origin: center;
+}
+
+/* ==================================================
+   MEMBERSHIP PRICES & BENEFITS
+   ================================================== */
+
+.membership-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.membership-price strong {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 500;
+    color: var(--foreground);
+    letter-spacing: -1px;
+}
+
+.membership-price span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.membership-benefits {
+    gap: 15px;
+}
+
+.membership-benefits ul {
+    list-style: none;
+    margin: 5px 0 20px;
+}
+
+.membership-benefits li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: var(--foreground);
+}
+
+.membership-benefits li::before {
+    content: "✦";
+    font-size: 10px;
+}
+
+.membership-button {
+    margin-top: auto;
+    padding: 18px 0 4px;
+}
+
+/* MEMBERSHIP SPACING REFINEMENT */
+
+.membership-tier {
+    margin-bottom: 12px;
+}
+
+.membership-price {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+/* ==================================================
+   AUTOMATIC PATREON RELEASES
+   ================================================== */
+
+.patreon-latest {
+    margin-top: 50px;
+}
+
+.patreon-latest h2 {
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(42px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 32px;
+}
+
+.patreon-archive {
+    margin-top: 48px;
+    margin-bottom: 32px;
+}
+
+.patreon-archive .section-label {
+    margin-bottom: 22px;
+}
+
+.patreon-post-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+
+    padding: 24px 0;
+
+    color: #efefef;
+    text-decoration: none;
+
+    border-top: 1px solid #555;
+    border-bottom: 1px solid #555;
+
+    transition: opacity 0.3s ease;
+}
+
+.patreon-post-link + .patreon-post-link {
+    border-top: none;
+}
+
+.patreon-post-link:hover {
+    opacity: 0.65;
+}
+
+.patreon-post-title {
+    display: block;
+
+    font-family: var(--sans, Arial, sans-serif);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.patreon-post-date {
+    display: block;
+    margin-top: 8px;
+
+    color: #a0a0a0;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.patreon-post-arrow {
+    flex-shrink: 0;
+    font-size: 20px;
+}
