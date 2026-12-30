@@ -3,6 +3,8 @@
 
 <head>
 
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -36,7 +38,6 @@
                 aria-expanded="false"
                 aria-controls="navigation">
 
-            <span></span>
             <span></span>
 
         </button>
@@ -173,7 +174,65 @@
                     The <em>collections.</em>
                 </h2>
 
-                <div class="collection-grid">
+                <!-- ==================== CATALOGUE SEARCH ==================== -->
+
+                <form class="catalogue-search"
+                    id="catalogue-search"
+                    role="search"
+                    aria-label="Search AKANOVA">
+
+                    <div class="catalogue-search-field">
+
+                        <svg class="catalogue-search-icon"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            aria-hidden="true">
+
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5"/>
+
+                        </svg>
+
+                        <input type="search"
+                            id="catalogue-query"
+                            placeholder="Search AKANOVA..."
+                            aria-label="Search products and collections"
+                            autocomplete="off">
+
+                        <button type="button"
+                                id="catalogue-clear"
+                                hidden>
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- SEARCH RESULTS -->
+
+                <div id="catalogue-results"
+                    class="catalogue-results"
+                    hidden>
+
+                    <p id="catalogue-count"
+                    role="status"
+                    aria-live="polite"></p>
+
+                    <div id="catalogue-results-list"></div>
+
+                </div>
+
+                <!-- COLLECTION GRID -->
+
+                <div class="collection-grid" id="catalogue-grid">
 
                     <!-- COLLECTION 001 -->
 
@@ -245,6 +304,31 @@
                             <div>
                                 <h3>THE GENESIS</h3>
                                 <p>Founders Edition — G01.</p>
+                            </div>
+
+                            <span>↗</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- COLLECTION 003 -->
+
+                    <a class="collection" href="#blush">
+
+                        <div class="collection-image">
+
+                            <img src="assets/collections/blush.png"
+                                alt="The Blush Collection 003"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="archive-caption">
+
+                            <div>
+                                <h3>THE BLUSH</h3>
+                                <p>Collection 003.</p>
                             </div>
 
                             <span>↗</span>
@@ -332,6 +416,7 @@
                 <span>↗</span>
 
             </a>
+
 
         </section>
 
