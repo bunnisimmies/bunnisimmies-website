@@ -635,4 +635,347 @@
 
     }
 
+
+    /* ==================================================
+   AKANOVA — CATALOGUE SEARCH
+   ================================================== */
+
+.catalogue-search {
+
+    margin: 30px 0 35px;
+
+}
+
+.catalogue-search-field {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 58px;
+    padding: 0 20px;
+
+    background: #000000;
+    border: 1px solid var(--border);
+
+    transition: border-color 0.25s ease;
+
+}
+
+.catalogue-search-field:focus-within {
+
+    border-color: var(--foreground);
+
+}
+
+.catalogue-search-icon {
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: var(--muted);
+
+}
+
+#catalogue-query {
+
+    width: 100%;
+    min-width: 0;
+    height: 56px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--foreground);
+
+    border: none;
+    outline: none;
+
+    font-family: var(--sans);
+    font-size: 16px;
+
+}
+
+#catalogue-query::placeholder {
+
+    color: var(--muted);
+
+}
+
+#catalogue-query:focus-visible {
+
+    outline: none;
+
+}
+
+#catalogue-query::-webkit-search-cancel-button {
+
+    display: none;
+
+}
+
+#catalogue-clear {
+
+    padding: 8px 0 8px 10px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--muted);
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: color 0.25s ease;
+
+}
+
+#catalogue-clear:hover {
+
+    color: var(--foreground);
+
+}
+
+
+/* ==================================================
+   CATALOGUE SEARCH RESULTS
+   ================================================== */
+
+.catalogue-results {
+
+    margin: 0 0 45px;
+
+}
+
+#catalogue-count {
+
+    color: var(--muted);
+    font-size: 13px;
+
+    margin-bottom: 20px;
+
+}
+
+.catalogue-result {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 22px 0;
+
+    border-top: 1px solid var(--border);
+
+    transition: opacity 0.25s ease;
+
+}
+
+.catalogue-result:last-child {
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.catalogue-result:hover {
+
+    opacity: 0.6;
+
+}
+
+.catalogue-result-title {
+
+    display: block;
+
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: 600;
+
+    color: var(--foreground);
+
+}
+
+.catalogue-result-subtitle {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.catalogue-result-arrow {
+
+    font-size: 22px;
+    flex-shrink: 0;
+
+}
+
+.catalogue-results[hidden],
+#catalogue-grid[hidden],
+#catalogue-clear[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==================================================
+   CATALOGUE SEARCH — MOBILE
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    .catalogue-search {
+
+        margin: 25px 0;
+
+    }
+
+    .catalogue-search-field {
+
+        padding: 0 12px;
+        gap: 10px;
+
+    }
+
+    .catalogue-result {
+
+        padding: 18px 0;
+
+    }
+
+    .catalogue-result-title {
+
+        font-size: 16px;
+
+    }
+
+    .catalogue-result-subtitle {
+
+        font-size: 12px;
+
+    }
+
+}
+}
+
+/* ==================================================
+   AKANOVA — SPECIAL EDITION LABEL
+   ================================================== */
+
+.product-image.has-edition-label {
+
+    position: relative;
+    overflow: visible;
+
+}
+
+.product-edition-label {
+
+    position: absolute;
+
+    top: 0;
+    right: -1px;
+
+    transform: translateY(-50%);
+
+    padding: 9px 16px;
+
+    background: #E9BFC4;
+    color: #000000;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .product-edition-label {
+
+        font-size: 8px;
+        letter-spacing: 0.8px;
+
+        padding: 6px 8px;
+
+    }
+
+}
+
+/* ==================================================
+   SPECIAL EDITION — BORDER & POSITION FIX
+   ================================================== */
+
+.product-image.has-edition-label {
+
+    border: 1px solid #252525;
+    isolation: isolate;
+
+}
+
+/* Preserve border during hover */
+
+.product-image.has-edition-label::after {
+
+    content: "";
+    position: absolute;
+    inset: -1px;
+
+    border: 1px solid #252525;
+
+    pointer-events: none;
+    z-index: 1;
+
+}
+
+/* Prevent image from overflowing during zoom */
+
+.product-image.has-edition-label img {
+
+    clip-path: inset(0);
+
+}
+
+.product-card:hover .product-image.has-edition-label img {
+
+    clip-path: inset(2%);
+
+}
+
+/* Move label slightly left */
+
+.product-edition-label {
+
+    right: 15px;
+    z-index: 3;
+
+}
+
+@media (max-width: 700px) {
+
+    .product-edition-label {
+
+        right: 8px;
+
+    }
+
 }
